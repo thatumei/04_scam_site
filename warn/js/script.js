@@ -1,40 +1,65 @@
-let highestZIndex = 10; // 手前に出すための重なり順の基準値
-let currentWindow = null;
-let offsetX = 0;
-let offsetY = 0;
+document.addEventListener('DOMContentLoaded', () => {
+    let highestZIndex = 100;
+    let currentWindow = null;
+    let offsetX = 0;
+    let offsetY = 0;
 
-// 画面内にあるすべてのウィンドウを取得
-const windows = document.querySelectorAll('.window');
+    const windows = document.querySelectorAll('.window');
+    const taskbarHeight = 48; // タスクバーの高さ
 
-windows.forEach(win => {
-  const header = win.querySelector('.window-header');
+    windows.forEach((win) => {
+        // --- 1. ランダム位置の決定 ---
+        const winWidth = win.offsetWidth || 500;
+        const winHeight = win.offsetHeight || 400;
 
-  // ヘッダーを押したときの処理
-  header.addEventListener('mousedown', (e) => {
-    // 閉じるボタン（✕）を押したときはドラッグしない
-    if (e.target.classList.contains('close-btn')) return;
+        // 画面外に飛び出さない位置を計算
+        const maxX = Math.max(0, window.innerWidth - winWidth);
+        const maxY = Math.max(0, window.innerHeight - winHeight - taskbarHeight);
 
-    currentWindow = win;
-    
-    // クリックされたウィンドウの重ね順（z-index）を一番上にする
-    highestZIndex++;
-    win.style.zindex = highestZIndex;
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
 
-    // マウス位置のズレを記録
-    offsetX = e.clientX - win.offsetLeft;
-    offsetY = e.clientY - win.offsetTop;
-  });
-});
+        win.style.left = `${randomX}px`;
+        win.style.top = `${randomY}px`;
 
-// マウスを動かしているときの処理（画面全体で監視）
-document.addEventListener('mousemove', (e) => {
-  if (!currentWindow) return;
+        // --- 2. 2つ目のウィンドウを最前面にする ---
+        if (win.classList.contains('window-top')) {
+            highestZIndex += 10;
+            win.style.zIndex = highestZIndex;
+        } else {
+            win.style.zIndex = 10;
+        }
 
-  currentWindow.style.left = `${e.clientX - offsetX}px`;
-  currentWindow.style.top = `${e.clientY - offsetY}px`;
-});
+        // --- 3. ドラッグ＆ドロップ機能 ---
+        const header = win.querySelector('.window-header');
 
-// マウスを離したときの処理
-document.addEventListener('mouseup', () => {
-  currentWindow = null;
+        if (header) {
+            header.addEventListener('mousedown', (e) => {
+                // 閉じるボタンなどを押したときは移動させない
+                if (e.target.closest('.close-btn')) return;
+
+                currentWindow = win;
+
+                // クリックされたウィンドウを一番手前に持ってくる
+                highestZIndex++;
+                win.style.zIndex = highestZIndex;
+
+                offsetX = e.clientX - win.offsetLeft;
+                offsetY = e.clientY - win.offsetTop;
+            });
+        }
+    });
+
+    // マウス移動（ドラッグ処理）
+    document.addEventListener('mousemove', (e) => {
+        if (!currentWindow) return;
+
+        currentWindow.style.left = `${e.clientX - offsetX}px`;
+        currentWindow.style.top = `${e.clientY - offsetY}px`;
+    });
+
+    // マウスを離したとき
+    document.addEventListener('mouseup', () => {
+        currentWindow = null;
+    });
 });
