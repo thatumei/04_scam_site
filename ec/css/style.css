@@ -1,0 +1,860 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* ==========================================================================
+   1. 変数定義 & 全体ベース設定
+   ========================================================================== */
+:root {
+    /* カラーパレット（プライマリーカラー中心に整理） */
+    --primary-color: #ffbf7f;        /* メインアクセント */
+    --primary-dark: #e6a05a;         /* ホバー・アクティブ時 */
+    --primary-light: #fff5eb;        /* フォーカス時の薄いハイライト */
+    
+    --bg-light: #ffffc6;             /* バナー背景 */
+    --bg-gray: #f8f9fa;              /* チェックアウト右カラム・入力背景 */
+    --border-color: #e1e3e5;         /* 境界線 */
+    --border-focus: #ffbf7f;         /* 入力フォーカス線 */
+    
+    --text-color: #202223;          /* 基本テキスト */
+    --text-muted: #6d7175;           /* 補足テキスト */
+    --price-color: #d9534f;          /* 価格テキスト */
+
+    /* レイアウト規格 */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --max-width: 1100px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.5;
+    background-color: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   2. ヘッダー
+   ========================================================================== */
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 20px;
+}
+
+header nav .logo {
+    font-size: 1.25rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 検索フォーム */
+header nav .search {
+    display: flex;
+    height: 2.2em;
+    flex-grow: 1;
+    max-width: 300px;
+}
+
+header nav .search .search_box {
+    width: calc(100% - 2.5em);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-gray);
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    padding: 0 0.8em;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+header nav .search .search_box:focus {
+    border-color: var(--primary-color);
+}
+
+header nav .search .search_button {
+    display: flex;
+    width: 2.5em;
+    border: 1px solid var(--primary-color);
+    background-color: var(--bg-light);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* メニュー */
+header nav .menu {
+    display: flex;
+    margin-left: auto;
+    gap: 15px;
+}
+
+header nav .menu .menu_items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+/* 閉じるボタン */
+.close_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.close_button:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.close_button .material-icons {
+    font-size: 24px;
+    color: var(--text-muted);
+}
+
+/* アナウンスバナー */
+header .banner {
+    border-style: double;
+    border-color: var(--primary-color);
+    background-color: var(--bg-light);
+    border-width: 0.25rem 0;
+    text-align: center;
+    padding: 0.5em 0;
+}
+
+/* ==========================================================================
+   3. メインレイアウト & サイドバー
+   ========================================================================== */
+main {
+    display: flex;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+main .sidebar {
+    width: 20%;
+    display: flex;
+    gap: 8px;
+    flex-flow: column;
+    padding: 20px 10px;
+}
+
+main .sidebar .sidebar_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+main .sidebar .sidebar_header .sidebar_title {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+main .sidebar .sidebar_header .sidebar_all {
+    font-size: 0.85rem;
+    text-align: end;
+    color: var(--primary-dark);
+}
+
+main .sidebar .sidebar_header .sidebar_all:hover {
+    text-decoration: underline;
+}
+
+main .sidebar .sidebar_items {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s;
+}
+
+main .sidebar .sidebar_items:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+main .sidebar .sidebar_items .material-icons {
+    color: var(--text-muted);
+}
+
+main .sidebar .sidebar_items:hover .material-icons {
+    color: var(--primary-dark);
+}
+
+main .contents {
+    width: 80%;
+    display: flex;
+    gap: 15px;
+    flex-flow: column;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   4. カードコンポーネント
+   ========================================================================== */
+main .contents .card_list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 5px;
+}
+
+main .contents .card_list a .card_recommend,
+main .contents .card_list a .card_ranking {
+    width: 200px;
+}
+
+main .contents .card_list a .card_recommend_type {
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+}
+
+main .contents .card_list a .card_ranking_type {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+main .contents .card_list a .card_ranking_type::after {
+    content: "位";
+    font-size: 0.85rem;
+}
+
+main .contents .card_list a .card_image {
+    width: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+main .contents .card_list a .card_title {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+main .contents .card_list a .card_price,
+.product-price {
+    color: var(--price-color);
+    font-weight: bold;
+}
+
+main .contents .card_list a .card_price {
+    text-align: end;
+    font-size: 1.25rem;
+}
+
+main .contents .card_list a .evaluation,
+main .contents .card_list a .evaluation .material-icons {
+    color: var(--text-color);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   5. 商品詳細ページ
+   ========================================================================== */
+.product-detail-container {
+    max-width: var(--max-width);
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.product-image-box,
+.product-info-box {
+    flex: 1;
+    min-width: 300px;
+}
+
+.product-image-box img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.product-tag {
+    display: inline-block;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    margin: 15px 0;
+}
+
+.btn-buy {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-color);
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-buy:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-buy:active {
+    transform: scale(0.99);
+}
+
+/* ==========================================================================
+   6. Shopify風 チェックアウトページ（2カラム・現代的UI）
+   ========================================================================== */
+.checkout-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    min-height: 100vh;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+/* 左側：配送・フォームエリア */
+.checkout-main {
+    flex: 1.2;
+    padding: 40px 60px 40px 20px;
+    background-color: #fff;
+}
+
+/* 右側：注文サマリー（固定背景） */
+.checkout-sidebar {
+    flex: 0.8;
+    padding: 40px 20px 40px 40px;
+    background-color: var(--bg-gray);
+    border-left: 1px solid var(--border-color);
+}
+
+/* 注文サマリーアイテム */
+.order-summary {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 0 0 20px 0;
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.order-summary-img-wrapper {
+    position: relative;
+}
+
+.order-summary img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background-color: #fff;
+}
+
+/* バッジ（数量など） */
+.order-summary-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--primary-dark);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-summary-info {
+    flex: 1;
+}
+
+.order-summary-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.order-summary-price {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Shopify風フォームエレメント */
+.checkout-section-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+/* フォーカス時のプライマリーカラー枠線 */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* 決済実行ボタン（プライマリーカラー化） */
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-color);
+    color: #333;
+    border: none;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* 金額の内訳計算（サマリー用） */
+.price-breakdown {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.price-breakdown.total {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   7. フッター & レスポンシブ調整
+   ========================================================================== */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+@media screen and (max-width: 850px) {
+    /* モバイル・タブレットではチェックアウトを1カラム化 */
+    .checkout-container {
+        flex-direction: column-reverse;
+    }
+
+    .checkout-main,
+    .checkout-sidebar {
+        padding: 20px;
+        flex: none;
+        width: 100%;
+    }
+
+    .checkout-sidebar {
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    header nav .menu,
+    main .sidebar {
+        display: none;
+    }
+
+    main .contents {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   2. チェックアウト全体レイアウト（背景フルサイズ＆独立表示）
+   ========================================================================== */
+.checkout-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    /* 右側背景を画面端まで伸ばすグラデーションテクニック */
+    background: linear-gradient(to right, #ffffff 50%, var(--bg-gray) 50%);
+}
+
+.checkout-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* 左側：配送・入力フォームエリア */
+.checkout-main {
+    flex: 1.1;
+    padding: 40px 60px 60px 40px;
+    background-color: #fff;
+}
+
+/* 右側：注文サマリー・商品一覧エリア（独立背景） */
+.checkout-sidebar {
+    flex: 0.9;
+    padding: 40px 40px 60px 60px;
+    background-color: var(--bg-gray);
+    border-left: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   3. 商品一覧・注文サマリー UI
+   ========================================================================== */
+.checkout-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.order-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.order-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.order-summary-img-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.order-summary-img-wrapper img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background-color: #fff;
+    display: block;
+}
+
+.order-summary-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--primary-dark);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-summary-info {
+    flex: 1;
+}
+
+.order-summary-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.order-summary-variant {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.order-summary-price {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
+/* 金額内訳計算 */
+.price-breakdown-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.price-breakdown {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.price-breakdown.total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 8px;
+}
+
+/* ==========================================================================
+   4. 入力フォーム（幅・余白最適化）
+   ========================================================================== */
+.form-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 48px; /* 入力欄の高さを広げて打ちやすく */
+    padding: 0 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* 決済実行ボタン */
+.btn-submit {
+    width: 100%;
+    height: 54px;
+    background-color: var(--primary-color);
+    color: #202223;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* ==========================================================================
+   5. 登録済み決済方法カード UI
+   ========================================================================== */
+.payment-methods-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.payment-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.payment-card:hover {
+    border-color: #bbb;
+}
+
+.payment-card.selected {
+    border: 2px solid var(--primary-color);
+    background-color: var(--primary-light);
+}
+
+.payment-card input[type="radio"] {
+    display: none;
+}
+
+.payment-icon {
+    font-size: 24px;
+    color: var(--text-muted);
+}
+
+.payment-card.selected .payment-icon {
+    color: var(--primary-dark);
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.payment-detail {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.btn-new-payment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    background-color: #fff;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--primary-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-new-payment:hover {
+    background-color: var(--primary-light);
+}
+
+/* ==========================================================================
+   6. レスポンシブ対応（スマホ・タブレット時の見切れ防止）
+   ========================================================================== */
+@media screen and (max-width: 850px) {
+    .checkout-wrapper {
+        background: var(--bg-gray);
+    }
+
+    .checkout-container {
+        flex-direction: column-reverse;
+        min-height: auto;
+    }
+
+    .checkout-main,
+    .checkout-sidebar {
+        flex: none;
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .checkout-main {
+        background-color: #fff;
+    }
+
+    .checkout-sidebar {
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

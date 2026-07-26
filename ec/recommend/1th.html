@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 1階層上のCSSを参照 -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <title>超急速冷却ポータブルクーラー X｜豊田発明市場</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1 class="logo"><a href="../index.html" style="text-decoration:none; color:inherit;">豊田発明市場</a></h1>
+
+            <!-- ヘッダー右側に配置する閉じるボタン -->
+            <button type="button" class="close_button" onclick="closeWindow()" aria-label="閉じる">
+                <span class="material-icons">close</span>
+            </button>
+        </nav>
+        <script>
+            function closeWindow() {
+                window.opener = null;
+                window.open('', '_self');
+                window.close();
+            }
+        </script>
+        <div class="banner">
+            <p>5,000円以上購入すると送料<b>無料！</b><small>※離島を除く</small></p>
+        </div>
+    </header>
+
+    <main class="product-detail-container">
+        <div class="product-image-box">
+            <img src="../image/recommend_01.png" alt="超急速冷却ポータブルクーラー X">
+        </div>
+        <div class="product-info-box">
+            <span class="product-tag">海外有名科学誌推薦</span>
+            <h2>超急速冷却ポータブルクーラー X</h2>
+            <div class="evaluation">
+                <span class="material-icons">star star star star star</span>
+                (2,833件のレビュー)
+            </div>
+            <p class="product-price">3,980円 <small>(税込)</small></p>
+            <p style="margin-bottom: 20px; line-height: 1.6;">
+                最新のペルチェ素子技術を応用したポータブルクーラー。スイッチを入れてわずか3秒で極冷体験。
+            </p>
+
+            <!-- checkout.html へ商品ID付きで遷移 -->
+            <a href="../checkout.html?id=recommend_01" class="btn-buy">レジに進む（購入手続きへ）</a>
+        </div>
+    </main>
+
+    <footer>
+        <p class="copyright">&copy;
+            <script>document.write(new Date().getFullYear());</script> SnakeWolf. All right reservation.
+        </p>
+        <p class="notifications">このサイトは教育目的で作成されたデモサイトです</p>
+    </footer>
+</body>
+
+</html>

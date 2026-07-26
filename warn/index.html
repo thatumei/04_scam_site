@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome (v6.5.1を使用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>偽警告</title>
+</head>
+
+<body>
+    <div id="overlay" class="overlay">Error 403: 進むには画面をクリックしてください</div>
+    <!-- タスクバー (Icons8のFluencyカラフルアイコンを使用) -->
+    <div class="task_bar">
+        <img width="36" height="36" src="https://img.icons8.com/fluency/72/windows-11.png" alt="windows-11" />
+        <img width="36" height="36" src="https://img.icons8.com/fluency/72/file-explorer-new.png"
+            alt="file-explorer-new" />
+        <img width="36" height="36" src="https://img.icons8.com/fluency/72/ms-edge-new.png" alt="ms-edge-new" />
+    </div>
+
+    <!-- 1つ目のウィンドウ -->
+    <div class="window" style="top: 50px; left: 50px; width: 800px; font-family: 'Segoe UI', 'Meiryo', sans-serif;">
+        <!-- ウィンドウヘッダー (Font Awesome) -->
+        <div class="window-header"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background-color: #f3f3f3; border-bottom: 1px solid #e5e5e5; border-radius: 8px 8px 0 0;">
+            <span style="font-size: 12px; color: #1a1a1a;">Windows セキュリティ</span>
+            <div class="window-controls" style="display: flex; gap: 15px; align-items: center;">
+                <i class="fa-solid fa-minus" style="font-size: 11px; cursor: pointer;"></i>
+                <i class="fa-regular fa-square" style="font-size: 11px; cursor: pointer;"></i>
+                <button class="close-btn" onclick="this.closest('.window').style.display='none'"
+                    style="border: none; background: transparent; cursor: pointer; font-size: 13px;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ウィンドウメインエリア -->
+        <div class="window-body"
+            style="display: flex; background-color: #ffffff; min-height: 550px; border-radius: 0 0 8px 8px;">
+
+            <!-- 左側サイドバー（すべて Font Awesome） -->
+            <div class="sidebar"
+                style="width: 48px; background-color: #f9f9f9; border-right: 1px solid #f0f0f0; display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 16px;">
+                <i class="fa-solid fa-arrow-left" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-solid fa-bars" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-solid fa-house" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                
+                <!-- アクティブ選択状態（Font Awesome + 青バー） -->
+                <div style="position: relative; width: 100%; display: flex; justify-content: center; align-items: center;">
+                    <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background-color: #0067c0; border-radius: 0 2px 2px 0;"></div>
+                    <i class="fa-solid fa-shield-halved" style="font-size: 14px; color: #0067c0;"></i>
+                </div>
+
+                <i class="fa-regular fa-user" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-solid fa-network-wired" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-solid fa-box" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-solid fa-laptop" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-regular fa-heart" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-solid fa-users" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                <i class="fa-regular fa-clock" style="font-size: 14px; color: #555; cursor: pointer;"></i>
+                
+                <i class="fa-solid fa-gear" style="margin-top: auto; margin-bottom: 15px; font-size: 14px; color: #555; cursor: pointer;"></i>
+            </div>
+
+            <!-- 右側メインコンテンツ -->
+            <div class="window-content" style="flex: 1; padding: 24px 40px; color: #1c1c1c; overflow-y: auto;">
+
+                <!-- 大見出し -->
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 24px; color: #d13438;"></i>
+                    <h1 style="font-size: 24px; font-weight: 600; margin: 0; color: #1c1c1c;">ウイルスと脅威の防止</h1>
+                </div>
+                <p style="margin: 0 0 32px 0; font-size: 13px; color: #555555;">脅威に対するデバイスの保護。</p>
+
+                <!-- セクション1: 現在の脅威（警告状態） -->
+                <div style="margin-bottom: 36px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <i class="fa-solid fa-circle-exclamation" style="font-size: 18px; color: #d13438;"></i>
+                        <h2 style="font-size: 18px; font-weight: 600; margin: 0; color: #d13438;">現在の脅威</h2>
+                    </div>
+
+                    <div style="font-size: 13px; line-height: 1.6; color: #333333; margin-bottom: 16px;">
+                        <p style="margin: 0; font-weight: 600; color: #d13438;">脅威が見つかりました。操作が必要です。</p>
+                        <p style="margin: 0;">最後に実行したスキャン: 2026/07/26 00:15 (クイック スキャン)</p>
+                        <p style="margin: 0; font-weight: 600; color: #d13438;">3 個の脅威が見つかりました。</p>
+                        <p style="margin: 0;">スキャンの継続時間 14 分間 27 秒</p>
+                        <p style="margin: 0;">45456 ファイルがスキャンされました。</p>
+                    </div>
+
+                    <!-- アクションボタン -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <button style="background-color: #0067c0; border: none; padding: 6px 20px; border-radius: 4px; font-size: 13px; color: #ffffff; cursor: pointer; font-weight: 600;">
+                            今すぐ解決
+                        </button>
+                        <button style="background-color: #cccccc; border: none; padding: 6px 20px; border-radius: 4px; font-size: 13px; color: #1c1c1c; cursor: pointer;">
+                            クイック スキャン
+                        </button>
+                    </div>
+
+                    <!-- リンク集 -->
+                    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                        <a href="#" style="color: #005a9e; text-decoration: none;">スキャンのオプション</a>
+                        <a href="#" style="color: #005a9e; text-decoration: none;">保護の履歴（検出されたアイテムを表示）</a>
+                    </div>
+                </div>
+
+                <!-- セクション2: ウイルスと脅威の防止の設定 -->
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <span class="fa-stack" style="font-size: 10px; color: #107c41; width: 1.5em; height: 1.5em; line-height: 1.5em;">
+                            <i class="fa-solid fa-gear fa-stack-1x" style="color: #555; font-size: 14px;"></i>
+                            <i class="fa-solid fa-circle-check fa-stack-1x" style="position: absolute; bottom: -3px; right: -3px; background: #fff; border-radius: 50%; font-size: 10px;"></i>
+                        </span>
+                        <h2 style="font-size: 18px; font-weight: 600; margin: 0;">ウイルスと脅威の防止の設定</h2>
+                    </div>
+                    <p style="margin: 0 0 16px 0; font-size: 13px; color: #333333;">操作は不要です。</p>
+                    <a href="#" style="color: #005a9e; text-decoration: none; font-size: 13px;">設定の管理</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 2つ目のウィンドウ（偽警告ダイアログ） -->
+    <div class="window" style="position: absolute; top: 120px; left: 160px; width: 520px; font-family: 'Segoe UI', 'Meiryo', sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-radius: 8px; z-index: 1000; overflow: hidden; border: 1px solid #d13438;">
+        
+        <!-- ダイアログヘッダー（赤背景で緊急性を強調） -->
+        <div class="window-header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background-color: #d13438; color: #ffffff;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 14px;"></i>
+                <span style="font-size: 13px; font-weight: 600;">セキュリティ警報 - システム脅威検知</span>
+            </div>
+            <button class="close-btn" onclick="this.closest('.window').style.display='none'"
+                style="border: none; background: transparent; cursor: pointer; color: #ffffff; font-size: 14px;">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- ダイアログメインエリア -->
+        <div class="window-content" style="background-color: #ffffff; padding: 20px 24px;">
+            <div style="display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px;">
+                <i class="fa-solid fa-skull-crossbones" style="font-size: 36px; color: #d13438; flex-shrink: 0; margin-top: 4px;"></i>
+                <div>
+                    <h3 style="margin: 0 0 8px 0; font-size: 16px; color: #d13438; font-weight: 700;">
+                        アクセスがブロックされました：トロイの木馬が検出されました
+                    </h3>
+                    <p style="margin: 0; font-size: 12px; color: #444444; line-height: 1.5;">
+                        お使いのPCは <strong>Trojan.Spyware.VBS.337</strong> に感染している可能性があります。個人情報、銀行口座の資格情報、パスワードが危険に晒されています。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 詳細スペック・警告領域 -->
+            <div style="background-color: #fdf2f2; border-left: 4px solid #d13438; padding: 12px; margin-bottom: 20px; font-size: 12px; color: #333333; line-height: 1.6;">
+                <div><strong>検出された脅威:</strong> Trojan.VBS.Agent.abc</div>
+                <div><strong>感染ファイル:</strong> C:\Windows\System32\cmd.exe</div>
+                <div><strong>リスクレベル:</strong> <span style="color: #d13438; font-weight: bold;">高（緊急の対応が必要）</span></div>
+            </div>
+
+            <!-- 偽のサポート連絡先誘導メッセージ -->
+            <p style="font-size: 13px; color: #1c1c1c; font-weight: 600; text-align: center; margin: 0 0 8px 0;">
+                シャットダウンや再起動を行わずに、すぐにサポート窓口へお電話ください。
+            </p>
+            
+            <div style="text-align: center; font-size: 20px; font-weight: bold; color: #0067c0; background: #eef6fc; padding: 10px; border-radius: 4px; border: 1px dashed #0067c0; margin-bottom: 20px;">
+                <i class="fa-solid fa-phone" style="font-size: 16px; margin-right: 8px;"></i>0565-31-1188-(Notフリーダイヤル)
+            </div>
+
+            <!-- ボタンエリア -->
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button style="background-color: #d13438; color: #ffffff; border: none; padding: 8px 20px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                    今すぐ駆除する
+                </button>
+                <button onclick="this.closest('.window').style.display='none'" style="background-color: #f3f3f3; color: #333333; border: 1px solid #cccccc; padding: 8px 16px; border-radius: 4px; font-size: 12px; cursor: pointer;">
+                    キャンセル
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+    <script src="js/sound.js" defer></script>
+</body>
+
+</html>

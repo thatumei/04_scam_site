@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <title>ご注文手続き｜豊田発明市場</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1 class="logo"><a href="index.html">豊田発明市場</a></h1>
+
+            <!-- ×（閉じる）ボタン -->
+            <button type="button" class="close_button" onclick="closePage()" aria-label="ページを閉じる">
+                <span class="material-icons">close</span>
+            </button>
+        </nav>
+    </header>
+
+    <div class="checkout-container">
+        <!-- 左側：配送・フォームエリア -->
+        <main class="checkout-main">
+            <form action="#" method="post" onsubmit="alert('ご注文ありがとうございました！（デモ）'); return false;">
+
+                <!-- 連絡先情報 -->
+                <section>
+                    <h2 class="checkout-section-title">連絡先情報</h2>
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" required value="sara@email.com" placeholder="example@email.com">
+                    </div>
+                </section>
+
+                <!-- お届け先情報 -->
+                <section style="margin-top: 30px;">
+                    <h2 class="checkout-section-title">お届け先住所</h2>
+                    <div class="form-group">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" required value="豊田 太郎" placeholder="山田 太郎">
+                    </div>
+                    <div class="form-group">
+                        <label for="postal">郵便番号</label>
+                        <input type="text" id="postal" required value="471-0000" placeholder="471-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">ご住所</label>
+                        <input type="text" id="address" required value="愛知県豊田市挙母町1-1" placeholder="愛知県豊田市...">
+                    </div>
+                    <div class="form-group">
+                        <label for="tel">電話番号</label>
+                        <input type="tel" id="tel" required value="090-1234-5678" placeholder="090-0000-0000">
+                    </div>
+                </section>
+
+                <!-- お支払い方法（画像UI風：ダミーの登録済み決済手段） -->
+                <section style="margin-top: 30px;">
+                    <h2 class="checkout-section-title">お支払い方法</h2>
+
+                    <!-- 商品に応じて動的生成される決済リスト -->
+                    <div id="payment-methods-container" class="payment-methods-list">
+                        <!-- JSで動的に追加されます -->
+                    </div>
+
+                    <button type="button" class="btn-new-payment" onclick="alert('新しい決済方法の追加画面を開きます（デモ）');">
+                        <span class="material-icons" style="font-size:18px;">add</span> 新しいお支払い方法を追加
+                    </button>
+                </section>
+
+                <button type="submit" class="btn-submit">注文を確定する</button>
+            </form>
+        </main>
+
+        <!-- 右側：注文サマリー -->
+        <aside class="checkout-sidebar">
+            <div class="order-summary">
+                <div class="order-summary-img-wrapper">
+                    <img id="checkout-img" src="image/recommend_01.png" alt="商品画像">
+                    <span class="order-summary-badge">1</span>
+                </div>
+                <div class="order-summary-info">
+                    <h3 id="checkout-title" class="order-summary-title">商品名を取得中...</h3>
+                </div>
+                <div id="checkout-price" class="order-summary-price">0円</div>
+            </div>
+
+            <!-- 金額の内訳計算 -->
+            <div class="price-breakdown">
+                <span>小計</span>
+                <span id="summary-subtotal">0円</span>
+            </div>
+            <div class="price-breakdown">
+                <span>配送手数料</span>
+                <span>無料</span>
+            </div>
+            <div class="price-breakdown total">
+                <span>合計（税込）</span>
+                <span id="summary-total" style="color: var(--price-color);">0円</span>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p class="copyright">&copy;
+            <script>document.write(new Date().getFullYear());</script> SnakeWolf. All right reservation.
+        </p>
+        <p class="notifications">このサイトは教育目的で作成されたデモサイトです</p>
+    </footer>
+
+    <script>
+        // 1. 全マスター支払い方法（ダミー登録データ）
+        const masterPaymentMethods = [
+            {
+                id: "card_visa",
+                type: "credit",
+                title: "VISA 登録済みカード",
+                detail: "•••• 4242 (有効期限 12/28)",
+                icon: "credit_card",
+                badge: "link"
+            },
+            {
+                id: "card_master",
+                type: "credit",
+                title: "Mastercard 登録済みカード",
+                detail: "•••• 5252 (有効期限 08/27)",
+                icon: "credit_card",
+                badge: "link"
+            },
+            {
+                id: "bank_transfer",
+                type: "bank",
+                title: "銀行口座引き落とし",
+                detail: "豊田信用金庫 (••••5999)",
+                icon: "account_balance",
+                badge: null
+            },
+            {
+                id: "e_money",
+                type: "emoney",
+                title: "電子マネー (PayPay / 楽天Pay)",
+                detail: "連携済みアカウント (sara@email.com)",
+                icon: "qr_code_2",
+                badge: "連携済"
+            },
+            {
+                id: "cod",
+                type: "cod",
+                title: "代金引換",
+                detail: "商品お届け時に現金でお支払い",
+                icon: "local_shipping",
+                badge: null
+            },
+            {
+                id: "deferred",
+                type: "deferred",
+                title: "後払い（コンビニ・銀行振り込み）",
+                detail: "商品到着後に請求書を送付",
+                icon: "receipt_long",
+                badge: null
+            }
+        ];
+
+        // 2. 全商品データ（全19種類に allowedPayments を適応）
+        // credit: クレジットカード / bank: 銀行引き落とし / emoney: 電子マネー / cod: 代金引換 / deferred: 後払い
+        const products = {
+            // --- おすすめ商品 (recommend) ---
+            "recommend_01": {
+                title: "超急速冷却ポータブルクーラー X",
+                price: "3,980円",
+                img: "image/recommend_01.png",
+                allowedPayments: ["credit", "bank", "emoney", "cod", "deferred"]
+            },
+            "recommend_02": {
+                title: "自動AI翻訳イヤホン TransPro",
+                price: "4,980円",
+                img: "image/recommend_02.png",
+                allowedPayments: ["credit", "emoney", "deferred"]
+            },
+            "recommend_03": {
+                title: "ハイエンドノイズキャンセリングヘッドホン",
+                price: "8,900円",
+                img: "image/recommend_03.png",
+                allowedPayments: ["credit", "bank", "emoney", "cod"]
+            },
+            "recommend_04": {
+                title: "超軽量カーボンコードレス掃除機",
+                price: "5,200円",
+                img: "image/recommend_04.png",
+                allowedPayments: ["credit", "bank", "emoney", "cod", "deferred"]
+            },
+            "recommend_05": {
+                title: "ミリタリー級 高輝度LED超強力懐中電灯",
+                price: "2,480円",
+                img: "image/recommend_05.png",
+                allowedPayments: ["credit", "emoney", "cod", "deferred"]
+            },
+            "recommend_06": {
+                title: "姿勢補正＆疲労軽減スマートクッション",
+                price: "1,980円",
+                img: "image/recommend_06.png",
+                allowedPayments: ["credit", "emoney", "deferred"]
+            },
+            "recommend_07": {
+                title: "超薄型大容量ソーラーモバイルバッテリー",
+                price: "1,800円",
+                img: "image/recommend_07.png",
+                allowedPayments: ["credit", "emoney", "deferred"]
+            },
+            "recommend_08": {
+                title: "全自動プログラミング搭載ロボット掃除機",
+                price: "9,800円",
+                img: "image/recommend_08.png",
+                allowedPayments: ["credit", "bank", "cod"]
+            },
+            "recommend_09": {
+                title: "関節痛・筋肉疲労撃退マッサージガン",
+                price: "3,100円",
+                img: "image/recommend_09.png",
+                allowedPayments: ["credit", "emoney", "cod", "deferred"]
+            },
+            "recommend_10": {
+                title: "節水70%＆高圧マイクロバブルシャワーヘッド",
+                price: "2,200円",
+                img: "image/recommend_10.png",
+                allowedPayments: ["credit", "emoney", "deferred"]
+            },
+
+            // --- ランキング商品 (ranking) ---
+            "ranking_01": {
+                title: "限定版 次世代家庭用ゲーム機本体",
+                price: "29,800円",
+                img: "image/ranking_01.png",
+                allowedPayments: ["credit", "bank"] // 高額・人気品のためクレカ・銀行のみ
+            },
+            "ranking_02": {
+                title: "高級スイス製自動巻き腕時計",
+                price: "19,800円",
+                img: "image/ranking_02.png",
+                allowedPayments: ["credit", "bank"] // 高額品
+            },
+            "ranking_03": {
+                title: "限定コラボハイカットスニーカー",
+                price: "6,800円",
+                img: "image/ranking_03.png",
+                allowedPayments: ["credit", "emoney", "deferred"]
+            },
+            "ranking_04": {
+                title: "最新フラッグシップスマートフォン（SIMフリー）",
+                price: "24,800円",
+                img: "image/ranking_04.png",
+                allowedPayments: ["credit", "bank"] // 高額品
+            },
+            "ranking_05": {
+                title: "高級デザイナーズレザーハンドバッグ",
+                price: "15,000円",
+                img: "image/ranking_05.png",
+                allowedPayments: ["credit", "bank", "cod"]
+            },
+            "ranking_06": {
+                title: "アウトドア用 超軽量ポータブル電源 1000W",
+                price: "12,800円",
+                img: "image/ranking_06.png",
+                allowedPayments: ["credit", "bank", "cod"]
+            },
+            "ranking_07": {
+                title: "高級羽毛布団 2枚セット(ハンガリー産マザーグース)",
+                price: "7,980円",
+                img: "image/ranking_07.png",
+                allowedPayments: ["credit", "bank", "cod", "deferred"]
+            },
+            "ranking_08": {
+                title: "プロ仕様 4K高画質ドローン（GPS・自動追尾付）",
+                price: "8,900円",
+                img: "image/ranking_08.png",
+                allowedPayments: ["credit", "bank", "cod"]
+            },
+            "ranking_09": {
+                title: "高級美容液＆スキンケア豪華コフレセット",
+                price: "3,980円",
+                img: "image/ranking_09.png",
+                allowedPayments: ["credit"]
+            },
+            "ranking_10": {
+                title: "完全防水ワイヤレススマートウォッチ",
+                price: "2,500円",
+                img: "image/ranking_10.png",
+                allowedPayments: ["credit", "emoney", "cod", "deferred"]
+            }
+        };
+
+        // URLパラメータからの商品ID取得
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        // IDが指定されていない・未登録の場合のデフォルトデータ
+        let targetProduct = products[productId] || {
+            title: "超急速冷却ポータブルクーラー X",
+            price: "3,980円",
+            img: "image/recommend_01.png",
+            allowedPayments: ["credit", "bank", "emoney", "cod", "deferred"]
+        };
+
+        // サマリー表示の更新
+        document.getElementById('checkout-title').innerText = targetProduct.title;
+        document.getElementById('checkout-price').innerText = targetProduct.price;
+        document.getElementById('summary-subtotal').innerText = targetProduct.price;
+        document.getElementById('summary-total').innerText = targetProduct.price;
+        document.getElementById('checkout-img').src = targetProduct.img;
+
+        // 許可された決済方法だけをフィルタリングしてHTML描画
+        function renderPaymentMethods(allowedTypes) {
+            const container = document.getElementById('payment-methods-container');
+            container.innerHTML = '';
+
+            const availableMethods = masterPaymentMethods.filter(method => allowedTypes.includes(method.type));
+
+            availableMethods.forEach((method, index) => {
+                const label = document.createElement('label');
+                label.className = `payment-card ${index === 0 ? 'selected' : ''}`;
+
+                label.innerHTML = `
+            <input type="radio" name="payment_option" value="${method.id}" ${index === 0 ? 'checked' : ''} onchange="updatePaymentSelection(this)">
+            <span class="material-icons payment-icon">${method.icon}</span>
+            <div class="payment-info">
+                <div class="payment-title">${method.title}</div>
+                <div class="payment-detail">${method.detail}</div>
+            </div>
+            ${method.badge ? `<span class="payment-badge">${method.badge}</span>` : ''}
+        `;
+
+                container.appendChild(label);
+            });
+        }
+
+        // ラジオボタン切り替え時に見た目の選択状態枠線を更新
+        function updatePaymentSelection(radio) {
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            radio.closest('.payment-card').classList.add('selected');
+        }
+
+        // 初期レンダリングの実行
+        renderPaymentMethods(targetProduct.allowedPayments);
+
+        // 閉じる処理
+        function closePage() {
+            window.close();
+            setTimeout(function () {
+                if (!window.closed) {
+                    history.back();
+                }
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>

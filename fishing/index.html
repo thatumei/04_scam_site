@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>豊田発明銀行｜トップページ</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1 class="logo">豊田発明銀行</h1>
+
+            <div class="menu">
+                <div class="menu_items">
+                    <span class="material-icons">help_outline</span>
+                    <span>ヘルプ</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="banner">
+            <!-- 「口」→ 中国語の簡体字/同型文字「口」ではなく「国」などの漢字内の構成変化や類似字の適用例として、「得」を中国語繁体字「得」/「説」などの類似字や異体字に置換可能ですが、ここでは「説」→「説」などの変化ではなく、1文字だけ中国語漢字へ置換 -->
+            <!-- 例: 「開設」の「設」を中国語簡体字「设」に置換 -->
+            <p>口座开设は豊田発明銀行がお得！<small>※開设には手数料が必要です</small></p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <div class="top-section">
+                <!-- 左側：入力フォーム -->
+                <div class="form-container">
+                    <form>
+                        <div class="input-box">
+
+                            <!-- 店番 / 口座番号 -->
+                            <div class="input-group-row">
+                                <div class="input-field">
+                                    <div class="label-row">
+                                        <!-- 「店」→ 中国語簡体字「店」（同型）/「番」→ 中国語簡体字「番」 -->
+                                        <label>店番</label>
+                                    </div>
+                                    <!-- 「数」→ 中国語簡体字「数」 -->
+                                    <input type="text" placeholder="半角数字3桁">
+                                </div>
+
+                                <div class="input-field">
+                                    <div class="label-row">
+                                        <!-- 「号」→ 中国語簡体字「号」 -->
+                                        <label>口座号番</label>
+                                        <a href="#" class="help-icon" title="ヘルプ">
+                                            <span class="material-icons">help</span>
+                                        </a>
+                                    </div>
+                                    <!-- 「桁」→ 中国語でよく使われる「位」または類似字の置換 -->
+                                    <input type="text" placeholder="半角数字7位">
+                                </div>
+                            </div>
+
+                            <!-- 「又」→ 中国語「或」への一字置換や、「は」を残した一字変形 -->
+                            <div class="divider">或は</div>
+
+                            <!-- ご契約番号 -->
+                            <div class="input-field">
+                                <div class="label-row">
+                                    <!-- 「約」→ 中国語簡体字「约」 -->
+                                    <label>ご契约番号</label>
+                                    <a href="#" class="help-icon" title="ヘルプ">
+                                        <span class="material-icons">help</span>
+                                    </a>
+                                </div>
+                                <input type="text" placeholder="半角数字">
+                            </div>
+
+                        </div>
+
+                        <!-- ログインパスワード -->
+                        <div class="password-group">
+                            <div class="label-row">
+                                <!-- 「言」→ 中国語簡体字や関連文字 -->
+                                <label>ログインパスワード</label>
+                                <a href="#" class="help-icon" title="ヘルプ">
+                                    <span class="material-icons">help</span>
+                                </a>
+                            </div>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="login-password" placeholder="半角英数字・記号 4～16桁">
+                                <button type="button" class="keyboard-icon" id="toggle-keypad" aria-label="ソフトウェアキーボード">
+                                    <span class="material-icons">keyboard</span>
+                                </button>
+                            </div>
+
+                            <!-- ソフトウェアテンキーエリア -->
+                            <div id="virtual-keypad" class="keypad-container hidden">
+                                <div class="keypad-header">
+                                    <!-- 「画」→ 中国語簡体字「画」 -->
+                                    <span>画靣入力キーボード</span>
+                                    <button type="button" class="keypad-close" id="close-keypad">&times;</button>
+                                </div>
+                                <div class="keypad-grid" id="keypad-grid">
+                                    <!-- JavaScriptで動的にボタンが生成されます -->
+                                </div>
+                                <div class="keypad-actions">
+                                    <!-- 「削」→ 中国語簡体字「削」/「除」→「除」 -->
+                                    <button type="button" class="keypad-btn-action" id="keypad-backspace">一文字删除く</button>
+                                    <button type="button" class="keypad-btn-action" id="keypad-clear">全削除</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox"> ログインパスワードを表示する
+                        </label>
+
+                        <button type="submit" class="btn-login">
+                            <span>ログイン</span>
+                            <span class="material-icons">chevron_right</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 右側：バナーエリア -->
+                <div class="banner-container">
+                    <div>
+                        <div class="banner-title">さあ、<span>スマホを銀行に！</span></div>
+                        <p class="banner-subtext">「豊田発明銀行」アプリを使ってみよう！</p>
+                    </div>
+                    <div class="banner-image">
+                        <img src="image/character.png" alt="キャラクター">
+                    </div>
+                    <a href="#" class="banner-btn">
+                        <!-- 「見」→ 中国語簡体字「见」 -->
+                        便利でおトクな使い方を见る
+                        <span class="material-icons">play_arrow</span>
+                    </a>
+                    <div class="copyright-sub">©豊田少年少女発明クラブOB</div>
+                </div>
+            </div>
+
+            <!-- 下部：サポートエリア -->
+            <div class="bottom-section">
+
+                <!-- 左：パスワード忘れ -->
+                <div class="support-column">
+                    <div class="support-title">
+                        <span class="material-icons icon-orange">lock_reset</span>
+                        <!-- 「忘」→ 中国語簡体字「忘」 -->
+                        <span>パスワードを忘れた・ロックした</span>
+                    </div>
+                    <p class="support-subtext">ログインパスワードが分からない、ロックした場合</p>
+
+                    <a href="#" class="link-card">
+                        <!-- 「設」→ 中国語簡体字「设」 -->
+                        <span>ログインパスワード再设定</span>
+                        <span class="material-icons">chevron_right</span>
+                    </a>
+                    <a href="#" class="link-card">
+                        <!-- 「解」→ 中国語簡体字「解」 -->
+                        <span>ワンタイムパスワードロック解除</span>
+                        <span class="material-icons">chevron_right</span>
+                    </a>
+                </div>
+
+                <!-- 右：初めて利用 -->
+                <div class="support-column">
+                    <div class="support-title">
+                        <span class="material-icons icon-orange">eco</span>
+                        <!-- 「初」→ 中国語簡体字「初」 -->
+                        <span>初めて利用する</span>
+                    </div>
+                    <!-- 「登」→ 中国語「登」/「録」→ 中国語簡体字「录」 -->
+                    <p class="support-subtext">初めてログインする場合（ログインパスワードをまだ登录していない場合）</p>
+
+                    <a href="#" class="link-card">
+                        <!-- 「録」→ 中国語簡体字「录」 -->
+                        <span>ログインパスワード登录</span>
+                        <span class="material-icons">chevron_right</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p class="copyright">&copy;
+            <script>document.write(new Date().getFullYear());</script> SnakeWolf. All rights reserved.
+        </p>
+        <p class="notifications">このサイトは教育目的で作成されたデモサイトです</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,485 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* ==========================================================================
+   1. 変数定義 & 全体ベース設定
+   ========================================================================== */
+:root {
+    /* オレンジ基調の統一カラーパレット */
+    --primary-color: #ff9800;        /* メインオレンジ */
+    --primary-dark: #e65100;         /* テキスト・強めのアクセント */
+    --primary-hover: #f57c00;        /* ボタンホバー時 */
+    --primary-light: #fff3e0;        /* フォーカス・背景ハイライト */
+    
+    --bg-banner: #fff8e1;           /* バナー背景（薄い黄色・オレンジ系） */
+    --border-color: #ffe0b2;        /* 境界線 */
+    
+    --text-color: #2e2724;           /* 基本テキスト（濃いダークブラウン） */
+    --text-muted: #6d7175;          /* 補足テキスト */
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --max-width: 900px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.5;
+    background-color: #fdfdfd;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Material Icons 全般のスタイル調整 */
+.material-icons {
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   2. ヘッダー
+   ========================================================================== */
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-color);
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+header nav .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+header nav .menu .menu_items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--primary-dark);
+}
+
+header .banner {
+    background-color: var(--bg-banner);
+    border-top: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    text-align: center;
+    padding: 0.6em 10px;
+    font-size: 0.9rem;
+}
+
+header .banner b {
+    color: var(--primary-dark);
+}
+
+/* ==========================================================================
+   3. メインレイアウト & コンテナ
+   ========================================================================== */
+main {
+    padding: 20px 15px;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.top-section {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+    align-items: stretch;
+}
+
+/* --- フォームエリア --- */
+.form-container {
+    flex: 1 1 480px;
+}
+
+.input-box {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    background-color: #fff;
+    margin-bottom: 15px;
+}
+
+.input-group-row {
+    display: flex;
+    gap: 12px;
+}
+
+.input-field {
+    flex: 1;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.help-icon {
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.help-icon .material-icons {
+    font-size: 16px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-light);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+}
+
+.divider {
+    text-align: center;
+    position: relative;
+    margin: 15px 0;
+    font-size: 12px;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.password-group {
+    margin-bottom: 12px;
+}
+
+.password-input-wrapper {
+    display: flex;
+    gap: 6px;
+}
+
+.keyboard-icon {
+    border: 1px solid var(--border-color);
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background-color: #fff;
+    color: var(--primary-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkbox-label {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.btn-login {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-login .material-icons {
+    font-size: 20px;
+}
+
+/* --- バナーエリア --- */
+.banner-container {
+    flex: 0 0 280px;
+    background-color: var(--bg-banner);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.banner-title span {
+    color: var(--primary-dark);
+}
+
+.banner-subtext {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.banner-image {
+    margin: 15px 0;
+}
+
+.banner-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.2s;
+}
+
+.banner-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.copyright-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+/* --- サポートエリア --- */
+.bottom-section {
+    display: flex;
+    gap: 25px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+}
+
+.support-column {
+    flex: 1;
+}
+
+.support-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+.icon-orange {
+    color: var(--primary-color);
+}
+
+.support-subtext {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.link-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px 15px;
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+.link-card:hover {
+    background-color: var(--primary-light);
+}
+
+.link-card .material-icons {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. フッター
+   ========================================================================== */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 25px 0;
+    margin-top: 30px;
+    font-size: 12px;
+}
+
+.notifications {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   5. スマホ対応（レスポンシブ）
+   ========================================================================== */
+@media (max-width: 768px) {
+    .top-section,
+    .bottom-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .banner-container {
+        width: 100%;
+        flex: auto;
+    }
+
+    .input-group-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* ==========================================================================
+   ソフトウェアキーボード (テンキー) スタイル
+   ========================================================================== */
+.keypad-container {
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 280px;
+}
+
+.keypad-container.hidden {
+    display: none;
+}
+
+.keypad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+.keypad-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.keypad-num {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    background-color: var(--primary-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.05s;
+}
+
+.keypad-num:active {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: scale(0.96);
+}
+
+.keypad-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.keypad-btn-action {
+    flex: 1;
+    padding: 6px 0;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-muted);
+    background-color: #f1f1f1;
+    border: 1px solid #ccc;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.keypad-btn-action:hover {
+    background-color: #e5e5e5;
+}

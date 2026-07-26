@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご当選おめでとうございます！ | 世界一周旅行</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- 紙吹雪用 Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- 背景の星空・光の演出 -->
+        <div class="stars"></div>
+        <div class="sky-glow"></div>
+
+        <!-- 飛行機のアニメーション -->
+        <div class="airplane-container">
+            <div class="airplane">✈</div>
+        </div>
+
+        <!-- メインコンテンツ -->
+        <main class="content-wrapper">
+            <div class="badge-congrats">SPECIAL PRIZE</div>
+            
+            <h1 class="congrats-title">
+                <span class="sub-title">おめでとうございます！</span>
+                <span class="main-title">ご当選！</span>
+            </h1>
+
+            <div class="prize-card">
+                <div class="card-inner">
+                    <div class="ticket-header">
+                        <span class="ticket-type">FIRST CLASS BOARDING PASS</span>
+                        <span class="ticket-code">WIN-2026-WORLD</span>
+                    </div>
+                    <div class="prize-name-container">
+                        <span class="prize-tag">特賞</span>
+                        <h2 class="prize-title">世界一周旅行</h2>
+                        <p class="prize-sub">ROUND THE WORLD TICKET</p>
+                    </div>
+                    <div class="ticket-route">
+                        <div class="city">TOKYO</div>
+                        <div class="flight-icon">✈</div>
+                        <div class="city">PARIS</div>
+                        <div class="flight-icon">✈</div>
+                        <div class="city">NY</div>
+                        <div class="flight-icon">✈</div>
+                        <div class="city">TOKYO</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="congrats-message">
+                夢の豪華世界一周の旅へご招待いたします！<br>
+                忘れられない素晴らしい冒険をお楽しみください。
+            </p>
+
+            <button class="action-btn" id="claim-btn" onclick="triggerCelebration()">
+                <span class="btn-text">詳細を確認する</span>
+                <span class="btn-icon">✨</span>
+            </button>
+        </main>
+
+        <!-- 画面下部で自転する地球 -->
+        <div class="earth-section">
+            <div class="earth-glow"></div>
+            <div class="earth">
+                <div class="earth-map"></div>
+                <div class="earth-atmosphere"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
